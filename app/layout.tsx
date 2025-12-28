@@ -23,11 +23,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col`}
       >
-        {children}
+        <header className="border-b p-4 text-center font-semibold bg-amber-100">
+          ABC Car Company
+        </header>
+
+        <main className="flex-1 p-6">
+          {children}
+        </main>
+
+        <footer className="border-t p-4 text-center text-sm text-muted-foreground bg-amber-100 font-semibold">
+          ABC Car Company · 0123 456 789
+        </footer>
       </body>
     </html>
   );
